@@ -1,0 +1,1397 @@
+<!DOCTYPE html>
+<html lang="id" class="dark scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+  <title>Smart Ledger & Financial Command Center - Jurusan AKL</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Space Grotesk, Plus Jakarta Sans & JetBrains Mono -->
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+  <style>
+    /* =========================================================================
+       DARK FINTECH / WEALTH COMMAND CENTER THEME (KHUSUS JURUSAN AKL)
+       ========================================================================= */
+    :root {
+      --bg-void: #070b14;
+      --bg-panel: rgba(15, 23, 42, 0.78);
+      --border-glass: rgba(148, 163, 184, 0.14);
+      --gold-accent: #f59e0b;
+      --emerald-accent: #10b981;
+      --sky-accent: #38bdf8;
+      --rose-accent: #f43f5e;
+    }
+
+    * {
+      -webkit-tap-highlight-color: transparent;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg-void);
+      background-image:
+        radial-gradient(circle at 12% 10%, rgba(245, 158, 11, 0.11) 0%, transparent 36%),
+        radial-gradient(circle at 88% 15%, rgba(16, 185, 129, 0.12) 0%, transparent 38%),
+        radial-gradient(circle at 50% 95%, rgba(56, 189, 248, 0.09) 0%, transparent 45%),
+        linear-gradient(rgba(148, 163, 184, 0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(148, 163, 184, 0.03) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 100% 100%, 36px 36px, 36px 36px;
+      color: #f8fafc;
+      overflow-x: hidden;
+    }
+
+    .font-display {
+      font-family: 'Space Grotesk', sans-serif;
+    }
+
+    .font-mono-num {
+      font-family: 'JetBrains Mono', monospace;
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Panel Glassmorphism Gelap */
+    .fintech-panel {
+      background: var(--bg-panel);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid var(--border-glass);
+      box-shadow: 0 20px 45px -15px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+      border-radius: 20px;
+    }
+
+    /* Kartu Virtual Corporate Treasury / Neraca Kas */
+    .corporate-card {
+      background: linear-gradient(135deg, #0f172a 0%, #111827 42%, #064e3b 100%);
+      border: 1px solid rgba(245, 158, 11, 0.35);
+      box-shadow:
+        0 25px 50px -12px rgba(0, 0, 0, 0.75),
+        0 0 35px -10px rgba(16, 185, 129, 0.25),
+        inset 0 1px 1px rgba(255, 255, 255, 0.14);
+      border-radius: 22px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .corporate-card::before {
+      content: '';
+      position: absolute;
+      top: -45%;
+      right: -20%;
+      width: 320px;
+      height: 320px;
+      background: radial-gradient(circle, rgba(245, 158, 11, 0.22) 0%, transparent 68%);
+      pointer-events: none;
+    }
+
+    /* =========================================================================
+       SISTEM ANIMASI TOMBOL INTERAKTIF PREMIUM
+       (Magnetic Lift, Shimmer Sweep, Glowing Pulse, Spring Press & Ripple)
+       ========================================================================= */
+    .btn-fintech {
+      position: relative;
+      overflow: hidden;
+      min-height: 44px;
+      border-radius: 13px;
+      transition: transform 0.24s cubic-bezier(0.34, 1.56, 0.64, 1),
+                  box-shadow 0.24s cubic-bezier(0.22, 1, 0.36, 1),
+                  background 0.22s ease,
+                  border-color 0.22s ease,
+                  color 0.22s ease;
+      user-select: none;
+    }
+
+    /* Kilau cahaya melintas (Shimmer Sweep) */
+    .btn-fintech::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -130%;
+      width: 65%;
+      height: 100%;
+      background: linear-gradient(
+        115deg,
+        rgba(255, 255, 255, 0) 0%,
+        rgba(255, 255, 255, 0.34) 50%,
+        rgba(255, 255, 255, 0) 100%
+      );
+      transform: skewX(-22deg);
+      transition: left 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+      pointer-events: none;
+    }
+
+    .btn-fintech:hover::after {
+      left: 155%;
+    }
+
+    .btn-fintech:hover {
+      transform: translateY(-2.5px);
+    }
+
+    .btn-fintech:active {
+      transform: scale(0.95) translateY(0);
+      transition-duration: 0.08s;
+    }
+
+    /* Tombol Emas (Gold Treasury Primary) */
+    .btn-gold {
+      background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
+      color: #090d16;
+      font-weight: 800;
+      box-shadow: 0 8px 22px -4px rgba(245, 158, 11, 0.45);
+    }
+
+    .btn-gold:hover {
+      background: linear-gradient(135deg, #fbbf24 0%, #d97706 100%);
+      box-shadow: 0 12px 28px -3px rgba(245, 158, 11, 0.65);
+    }
+
+    /* Tombol Emerald Debit (Pemasukan) */
+    .btn-debit-active {
+      background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+      color: #042f2e;
+      font-weight: 800;
+      border: 1px solid #34d399;
+      box-shadow: 0 8px 22px -4px rgba(16, 185, 129, 0.48);
+    }
+
+    /* Tombol Rose Kredit (Pengeluaran) */
+    .btn-kredit-active {
+      background: linear-gradient(135deg, #f43f5e 0%, #e11d48 100%);
+      color: #ffffff;
+      font-weight: 800;
+      border: 1px solid #fb7185;
+      box-shadow: 0 8px 22px -4px rgba(244, 63, 94, 0.48);
+    }
+
+    /* Tombol Glass Gelap / Sekunder */
+    .btn-glass {
+      background: rgba(30, 41, 59, 0.75);
+      color: #e2e8f0;
+      border: 1px solid rgba(148, 163, 184, 0.22);
+      box-shadow: 0 4px 12px -2px rgba(0, 0, 0, 0.35);
+    }
+
+    .btn-glass:hover {
+      background: rgba(51, 65, 85, 0.9);
+      border-color: rgba(245, 158, 11, 0.55);
+      color: #fbbf24;
+      box-shadow: 0 8px 20px -4px rgba(245, 158, 11, 0.22);
+    }
+
+    /* Tombol Keypad Cepat Nominal */
+    .btn-chip {
+      min-height: 36px;
+      background: rgba(15, 23, 42, 0.85);
+      border: 1px solid rgba(56, 189, 248, 0.28);
+      color: #7dd3fc;
+      border-radius: 10px;
+    }
+
+    .btn-chip:hover {
+      background: rgba(56, 189, 248, 0.16);
+      border-color: #38bdf8;
+      color: #ffffff;
+      box-shadow: 0 6px 16px -4px rgba(56, 189, 248, 0.35);
+    }
+
+    /* Tombol Hapus */
+    .btn-danger-dark {
+      background: rgba(244, 63, 94, 0.12);
+      color: #fda4af;
+      border: 1px solid rgba(244, 63, 94, 0.3);
+    }
+
+    .btn-danger-dark:hover {
+      background: #e11d48;
+      color: #ffffff;
+      border-color: #fb7185;
+      box-shadow: 0 8px 18px -4px rgba(225, 29, 72, 0.55);
+    }
+
+    /* Gelombang Klik (Ripple Effect) */
+    .ripple-wave {
+      position: absolute;
+      border-radius: 50%;
+      transform: scale(0);
+      animation: rippleAnim 0.55s ease-out forwards;
+      background: rgba(255, 255, 255, 0.38);
+      pointer-events: none;
+    }
+
+    @keyframes rippleAnim {
+      to {
+        transform: scale(3.6);
+        opacity: 0;
+      }
+    }
+
+    /* Input Gelap Fintech */
+    .input-fintech {
+      min-height: 44px;
+      font-size: 14px;
+      background: rgba(9, 13, 22, 0.78);
+      border: 1.5px solid rgba(148, 163, 184, 0.22);
+      border-radius: 12px;
+      color: #f8fafc;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+    }
+
+    .input-fintech::placeholder {
+      color: #64748b;
+    }
+
+    .input-fintech:focus {
+      outline: none;
+      border-color: #f59e0b;
+      background: rgba(9, 13, 22, 0.96);
+      box-shadow: 0 0 0 3.5px rgba(245, 158, 11, 0.16);
+    }
+
+    /* Color scheme dark untuk date picker icon */
+    input[type="date"]::-webkit-calendar-picker-indicator {
+      filter: invert(0.85) sepia(0.4) saturate(2) hue-rotate(5deg);
+      cursor: pointer;
+    }
+
+    /* Animasi Kemunculan Data & Getar Sukses */
+    @keyframes slideInRow {
+      from {
+        opacity: 0;
+        transform: translateX(-10px);
+      }
+      to {
+        opacity: 1;
+        transform: translateX(0);
+      }
+    }
+
+    .animate-entry {
+      animation: slideInRow 0.3s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    @keyframes pulseCard {
+      0% { transform: scale(1); }
+      45% { transform: scale(1.012); }
+      100% { transform: scale(1); }
+    }
+
+    .card-pulse-feedback {
+      animation: pulseCard 0.38s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    /* Donut Chart SVG Smooth Transition */
+    .donut-segment {
+      transition: stroke-dasharray 0.65s cubic-bezier(0.22, 1, 0.36, 1),
+                  stroke-dashoffset 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    /* Scrollbar Kustom Gelap */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #090d16;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #334155;
+      border-radius: 99px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #f59e0b;
+    }
+  </style>
+</head>
+<body class="min-h-screen antialiased selection:bg-amber-500 selection:text-slate-950">
+
+  <!-- =========================================================================
+       TOP COMMAND BAR (RINGKAS & FUTURISTIK)
+       ========================================================================= -->
+  <nav class="sticky top-0 z-40 border-b border-slate-800/80 bg-[#070b14]/85 backdrop-blur-xl">
+    <div class="max-w-[1440px] mx-auto px-3.5 sm:px-6 h-16 flex items-center justify-between gap-3">
+      <!-- Identitas Brand AKL -->
+      <div class="flex items-center gap-3 min-w-0">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-amber-400 to-amber-600 text-slate-950 flex items-center justify-center font-mono-num font-extrabold text-base shadow-lg shadow-amber-500/25 shrink-0">
+          AKL
+        </div>
+        <div class="min-w-0">
+          <div class="flex items-center gap-2">
+            <h1 class="font-display font-bold text-sm sm:text-base md:text-lg text-white tracking-tight truncate">
+              Smart Ledger Command Center
+            </h1>
+            <span class="hidden sm:inline-flex items-center gap-1 text-[10px] font-mono-num font-bold uppercase px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">
+              <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-ping"></span>
+              LIVE AUDIT
+            </span>
+          </div>
+          <p class="text-[11px] text-slate-400 truncate">
+            Akuntansi & Keuangan Lembaga • Laboratorium Praktik Kas & Jurnal
+          </p>
+        </div>
+      </div>
+
+      <!-- Tombol Aksi Cepat di Bar Atas -->
+      <div class="flex items-center gap-2 shrink-0">
+        <button onclick="cetakLaporan()" class="btn-fintech btn-glass !min-h-[38px] px-3 sm:px-3.5 text-xs font-bold flex items-center gap-1.5 cursor-pointer" title="Cetak ringkasan laporan kas">
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 text-sky-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z" />
+          </svg>
+          <span class="hidden md:inline">Cetak</span>
+        </button>
+
+        <button onclick="eksporCSV()" class="btn-fintech btn-gold !min-h-[38px] px-3.5 sm:px-4 text-xs flex items-center gap-1.5 cursor-pointer" title="Unduh file CSV untuk Excel / Google Sheets">
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
+          </svg>
+          <span>Ekspor CSV</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Navigasi Tab Cepat Khusus Layar HP (< 1024px) -->
+    <div class="lg:hidden px-3.5 pb-2.5 flex gap-2">
+      <button id="mobileNavInput" onclick="switchMobileView('input')" class="btn-fintech btn-gold !min-h-[38px] flex-1 text-xs font-extrabold flex items-center justify-center gap-1.5 cursor-pointer">
+        <span>+ Input Transaksi</span>
+      </button>
+      <button id="mobileNavLedger" onclick="switchMobileView('ledger')" class="btn-fintech btn-glass !min-h-[38px] flex-1 text-xs font-bold flex items-center justify-center gap-1.5 cursor-pointer">
+        <span>Buku Besar & Grafik</span>
+        <span id="mobileBadgeCount" class="font-mono-num text-[10px] bg-slate-800 text-amber-400 px-1.5 py-0.5 rounded-md">0</span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Toast Notifikasi Mengambang -->
+  <div id="toastBox" class="pointer-events-none fixed bottom-4 left-4 right-4 sm:left-auto sm:right-6 sm:bottom-6 z-50 flex justify-center sm:justify-end transition-all duration-300 opacity-0 translate-y-4">
+    <div class="bg-slate-900/95 text-white border border-amber-500/40 shadow-2xl shadow-black/80 rounded-2xl px-4 py-3 text-xs sm:text-sm font-semibold flex items-center gap-3 max-w-md w-full sm:w-auto backdrop-blur-md">
+      <span class="w-6 h-6 rounded-full bg-amber-500 text-slate-950 flex items-center justify-center text-xs font-extrabold shrink-0">✓</span>
+      <span id="toastText" class="leading-snug">Notifikasi sistem</span>
+    </div>
+  </div>
+
+  <!-- =========================================================================
+       MAIN 2-COLUMN SPLIT COMMAND CENTER DASHBOARD
+       Kiri (5 Kolom): Terminal Input Transaksi + Keypad Cepat + Grafik Rasio
+       Kanan (7 Kolom): Corporate Balance Card + Audit Checker + Buku Besar
+       ========================================================================= -->
+  <main class="max-w-[1440px] mx-auto p-3.5 sm:p-6">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 sm:gap-6 items-start">
+
+      <!-- =====================================================================
+           PANEL KIRI: TERMINAL INPUT TRANSAKSI & VISUALISASI RASIO REAL-TIME
+           ===================================================================== -->
+      <div id="leftColumnPanel" class="lg:col-span-5 space-y-5">
+
+        <!-- 1. Kartu Terminal Input Transaksi -->
+        <section class="fintech-panel p-4 sm:p-6">
+          <div class="flex items-center justify-between border-b border-slate-800 pb-3.5 mb-4">
+            <div>
+              <span class="text-[10px] font-mono-num font-bold uppercase tracking-widest text-amber-400">TERMINAL JURNAL</span>
+              <h2 class="font-display text-base sm:text-lg font-bold text-white">Catat Transaksi Keuangan</h2>
+            </div>
+            <button type="button" onclick="isiBuktiOtomatis()" class="btn-fintech btn-glass !min-h-[34px] text-[11px] font-mono-num font-bold px-3 py-1 cursor-pointer">
+              + Auto Bukti
+            </button>
+          </div>
+
+          <form id="formTransaksi" onsubmit="simpanTransaksi(event)" class="space-y-3.5">
+            <!-- Pemilih Jenis Transaksi (Toggle Dual Button Debit vs Kredit) -->
+            <div>
+              <label class="block text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-1.5">
+                1. Posisi Jurnal (Debit / Kredit)
+              </label>
+              <div class="grid grid-cols-2 gap-2.5">
+                <button type="button" id="btnPilihDebit" onclick="pilihJenisTransaksi('Debit')" class="btn-fintech btn-debit-active text-xs sm:text-sm py-2.5 px-3 flex items-center justify-center gap-2 cursor-pointer">
+                  <span>↓ DEBIT (Masuk)</span>
+                </button>
+                <button type="button" id="btnPilihKredit" onclick="pilihJenisTransaksi('Kredit')" class="btn-fintech btn-glass text-xs sm:text-sm py-2.5 px-3 flex items-center justify-center gap-2 cursor-pointer">
+                  <span>↑ KREDIT (Keluar)</span>
+                </button>
+              </div>
+              <input type="hidden" id="jenisTransaksi" value="Debit">
+            </div>
+
+            <!-- Baris Nomor Bukti & Tanggal -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div>
+                <label for="nomorBukti" class="block text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-1.5">
+                  2. No. Bukti Kas
+                </label>
+                <input type="text" id="nomorBukti" required placeholder="BKM-001/AKL/2026" class="input-fintech font-mono-num w-full px-3.5 py-2.5">
+              </div>
+
+              <div>
+                <label for="tanggalTransaksi" class="block text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-1.5">
+                  3. Tanggal Transaksi
+                </label>
+                <input type="date" id="tanggalTransaksi" required class="input-fintech font-mono-num w-full px-3.5 py-2.5">
+              </div>
+            </div>
+
+            <!-- Chart of Accounts (COA - Kode Akun Akuntansi SMK AKL) -->
+            <div>
+              <label for="akunKategori" class="block text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-1.5">
+                4. Kode Akun Akuntansi (COA)
+              </label>
+              <select id="akunKategori" class="input-fintech w-full px-3.5 py-2.5 font-medium cursor-pointer">
+                <optgroup label="Aset / Kas (100)" class="bg-slate-900 text-amber-400">
+                  <option value="101 - Kas Tunai">101 - Kas Tunai</option>
+                  <option value="102 - Kas Kecil (Petty Cash)">102 - Kas Kecil (Petty Cash)</option>
+                  <option value="105 - Perlengkapan Kantor">105 - Perlengkapan Kantor</option>
+                </optgroup>
+                <optgroup label="Liabilitas & Ekuitas (200 - 300)" class="bg-slate-900 text-sky-400">
+                  <option value="201 - Utang Usaha">201 - Utang Usaha</option>
+                  <option value="301 - Modal Praktik Jurusan">301 - Modal Praktik Jurusan</option>
+                </optgroup>
+                <optgroup label="Pendapatan (400)" class="bg-slate-900 text-emerald-400">
+                  <option value="401 - Pendapatan Jasa / Penjualan">401 - Pendapatan Jasa / Penjualan</option>
+                </optgroup>
+                <optgroup label="Beban Operasional (500)" class="bg-slate-900 text-rose-400">
+                  <option value="501 - Beban Perlengkapan">501 - Beban Perlengkapan</option>
+                  <option value="502 - Beban Operasional">502 - Beban Operasional</option>
+                </optgroup>
+              </select>
+            </div>
+
+            <!-- Nominal Rupiah + Keypad Nominal Cepat -->
+            <div>
+              <div class="flex items-center justify-between mb-1.5">
+                <label for="nominalInput" class="block text-[11px] font-bold uppercase tracking-wider text-slate-400">
+                  5. Nominal Transaksi (Rp)
+                </label>
+                <button type="button" onclick="resetNominal()" class="text-[11px] font-mono-num text-rose-400 hover:text-rose-300 cursor-pointer">
+                  Reset Rp 0
+                </button>
+              </div>
+              <div class="relative">
+                <span class="absolute left-3.5 top-3 font-mono-num font-bold text-amber-400 text-sm pointer-events-none">Rp</span>
+                <input type="text" inputmode="numeric" id="nominalInput" oninput="formatInputRupiah(this)" required placeholder="0" class="input-fintech font-mono-num font-extrabold w-full pl-11 pr-3.5 py-2.5 text-right text-lg text-white">
+              </div>
+
+              <!-- Keypad Nominal Cepat (+10rb, +50rb, +100rb, +500rb) -->
+              <div class="grid grid-cols-4 gap-1.5 mt-2">
+                <button type="button" onclick="tambahNominalCepat(10000)" class="btn-fintech btn-chip font-mono-num text-[11px] font-bold py-1.5 px-1 cursor-pointer">
+                  +10rb
+                </button>
+                <button type="button" onclick="tambahNominalCepat(50000)" class="btn-fintech btn-chip font-mono-num text-[11px] font-bold py-1.5 px-1 cursor-pointer">
+                  +50rb
+                </button>
+                <button type="button" onclick="tambahNominalCepat(100000)" class="btn-fintech btn-chip font-mono-num text-[11px] font-bold py-1.5 px-1 cursor-pointer">
+                  +100rb
+                </button>
+                <button type="button" onclick="tambahNominalCepat(500000)" class="btn-fintech btn-chip font-mono-num text-[11px] font-bold py-1.5 px-1 cursor-pointer">
+                  +500rb
+                </button>
+              </div>
+            </div>
+
+            <!-- Keterangan & Nama Petugas -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div>
+                <label for="keterangan" class="block text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-1.5">
+                  6. Uraian Transaksi
+                </label>
+                <input type="text" id="keterangan" required placeholder="Contoh: Setoran modal lab..." class="input-fintech w-full px-3.5 py-2.5">
+              </div>
+
+              <div>
+                <label for="petugas" class="block text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-1.5">
+                  7. Petugas / Siswa
+                </label>
+                <input type="text" id="petugas" required placeholder="Nama siswa AKL..." class="input-fintech w-full px-3.5 py-2.5">
+              </div>
+            </div>
+
+            <!-- Tombol Posting ke Jurnal -->
+            <button type="submit" class="btn-fintech btn-gold w-full text-xs sm:text-sm py-3.5 px-4 tracking-wide uppercase flex items-center justify-center gap-2 cursor-pointer mt-2">
+              <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.6">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+              </svg>
+              <span>Posting ke Buku Besar AKL</span>
+            </button>
+          </form>
+        </section>
+
+        <!-- 2. Visualisasi Grafik Rasio Keuangan Real-Time (SVG Donut + Bar) -->
+        <section class="fintech-panel p-4 sm:p-6">
+          <div class="flex items-center justify-between mb-4">
+            <div>
+              <span class="text-[10px] font-mono-num font-bold uppercase tracking-widest text-sky-400">ANALITIK ARUS KAS</span>
+              <h3 class="font-display text-sm sm:text-base font-bold text-white">Rasio Pemasukan vs Pengeluaran</h3>
+            </div>
+            <span id="rasioBadge" class="font-mono-num text-[11px] font-bold px-2.5 py-1 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">
+              0% : 0%
+            </span>
+          </div>
+
+          <div class="flex flex-col sm:flex-row items-center gap-5">
+            <!-- SVG Donut Chart Interaktif -->
+            <div class="relative w-36 h-36 shrink-0 flex items-center justify-center">
+              <svg viewBox="0 0 120 120" class="w-full h-full -rotate-90">
+                <!-- Track Lingkaran -->
+                <circle cx="60" cy="60" r="46" fill="none" stroke="rgba(148,163,184,0.14)" stroke-width="14" />
+                <!-- Segmen Kredit (Rose) -->
+                <circle id="donutKredit" cx="60" cy="60" r="46" fill="none" stroke="#f43f5e" stroke-width="14" stroke-dasharray="289 289" stroke-dashoffset="0" stroke-linecap="round" class="donut-segment" />
+                <!-- Segmen Debit (Emerald) -->
+                <circle id="donutDebit" cx="60" cy="60" r="46" fill="none" stroke="#10b981" stroke-width="14" stroke-dasharray="144 289" stroke-dashoffset="0" stroke-linecap="round" class="donut-segment" />
+              </svg>
+              <div class="absolute inset-0 flex flex-col items-center justify-center text-center">
+                <span class="text-[10px] uppercase tracking-wider text-slate-400 font-bold">Efisiensi</span>
+                <span id="persenSurplusText" class="font-mono-num text-base font-extrabold text-white">0%</span>
+              </div>
+            </div>
+
+            <!-- Bar Perbandingan & Detail Angka -->
+            <div class="flex-1 w-full space-y-3.5">
+              <!-- Bar Debit -->
+              <div>
+                <div class="flex justify-between text-xs mb-1">
+                  <span class="font-bold text-emerald-400 flex items-center gap-1.5">
+                    <span class="w-2 h-2 rounded-full bg-emerald-400"></span> Total Debit (Masuk)
+                  </span>
+                  <span id="chartDebitPct" class="font-mono-num font-bold text-slate-300">0%</span>
+                </div>
+                <div class="w-full h-2.5 bg-slate-800 rounded-full overflow-hidden">
+                  <div id="barDebitFill" class="h-full bg-gradient-to-r from-emerald-500 to-teal-300 rounded-full transition-all duration-500" style="width: 0%"></div>
+                </div>
+              </div>
+
+              <!-- Bar Kredit -->
+              <div>
+                <div class="flex justify-between text-xs mb-1">
+                  <span class="font-bold text-rose-400 flex items-center gap-1.5">
+                    <span class="w-2 h-2 rounded-full bg-rose-400"></span> Total Kredit (Keluar)
+                  </span>
+                  <span id="chartKreditPct" class="font-mono-num font-bold text-slate-300">0%</span>
+                </div>
+                <div class="w-full h-2.5 bg-slate-800 rounded-full overflow-hidden">
+                  <div id="barKreditFill" class="h-full bg-gradient-to-r from-rose-500 to-pink-400 rounded-full transition-all duration-500" style="width: 0%"></div>
+                </div>
+              </div>
+
+              <!-- Ringkasan Audit Balance Checker -->
+              <div class="pt-2 border-t border-slate-800/90 flex items-center justify-between text-[11px]">
+                <span class="text-slate-400 font-medium">Audit Keseimbangan Kas:</span>
+                <span id="auditStatusLabel" class="font-mono-num font-bold text-amber-400">SURPLUS TERVERIFIKASI</span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+      </div>
+
+      <!-- =====================================================================
+           PANEL KANAN: CORPORATE BALANCE CARD + BUKU BESAR INTERAKTIF
+           ===================================================================== -->
+      <div id="rightColumnPanel" class="lg:col-span-7 space-y-5">
+
+        <!-- 1. Kartu Neraca Kas Virtual (Corporate Card Style) -->
+        <section id="corporateBalanceCard" class="corporate-card p-5 sm:p-7">
+          <div class="relative z-10 space-y-5">
+            <!-- Baris Atas Kartu -->
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="flex items-center gap-2.5">
+                <!-- Chip Emas Kartu Virtual -->
+                <div class="w-9 h-7 rounded-md bg-gradient-to-tr from-amber-500 via-yellow-300 to-amber-500 border border-amber-200/60 shadow-inner flex items-center justify-center">
+                  <div class="w-5 h-3.5 border border-amber-900/40 rounded-xs"></div>
+                </div>
+                <div>
+                  <p class="text-[10px] font-mono-num uppercase tracking-widest text-amber-300/90 font-bold">
+                    TREASURY ACCOUNT • LAB AKUNTANSI AKL
+                  </p>
+                  <p class="font-mono-num text-xs text-slate-300">NO. REK: 101-2026-AKL-SMK</p>
+                </div>
+              </div>
+
+              <!-- Status Kesehatan Kas -->
+              <span id="statusKesehatanBadge" class="font-mono-num text-xs font-extrabold px-3 py-1 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-400/40">
+                ● KAS SURPLUS
+              </span>
+            </div>
+
+            <!-- Saldo Utama dengan Animasi Angka -->
+            <div>
+              <p class="text-xs font-semibold uppercase tracking-wider text-slate-300">Saldo Kas Akhir Real-Time</p>
+              <div id="statSaldoUtama" class="font-mono-num text-2xl sm:text-4xl md:text-[42px] font-extrabold text-white tracking-tight mt-1 leading-none">
+                Rp 0
+              </div>
+            </div>
+
+            <!-- 3 Mini Metric Strip di Bawah Kartu -->
+            <div class="grid grid-cols-3 gap-2.5 sm:gap-4 pt-4 border-t border-white/10">
+              <div class="bg-black/25 rounded-xl p-2.5 sm:p-3 border border-white/5">
+                <p class="text-[10px] font-bold uppercase text-emerald-300 tracking-wider">Total Debit</p>
+                <p id="statTotalDebit" class="font-mono-num text-xs sm:text-sm md:text-base font-extrabold text-white mt-0.5 truncate">Rp 0</p>
+              </div>
+              <div class="bg-black/25 rounded-xl p-2.5 sm:p-3 border border-white/5">
+                <p class="text-[10px] font-bold uppercase text-rose-300 tracking-wider">Total Kredit</p>
+                <p id="statTotalKredit" class="font-mono-num text-xs sm:text-sm md:text-base font-extrabold text-white mt-0.5 truncate">Rp 0</p>
+              </div>
+              <div class="bg-black/25 rounded-xl p-2.5 sm:p-3 border border-white/5">
+                <p class="text-[10px] font-bold uppercase text-amber-300 tracking-wider">Total Jurnal</p>
+                <p id="statTotalJurnal" class="font-mono-num text-xs sm:text-sm md:text-base font-extrabold text-white mt-0.5 truncate">0 Entri</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 2. Buku Besar & Mutasi Jurnal Akuntansi -->
+        <section class="fintech-panel p-4 sm:p-6 space-y-4">
+          <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2.5 border-b border-slate-800 pb-3.5">
+            <div>
+              <span class="text-[10px] font-mono-num font-bold uppercase tracking-widest text-emerald-400">GENERAL LEDGER</span>
+              <h2 class="font-display text-base sm:text-lg font-bold text-white">Buku Besar & Mutasi Jurnal AKL</h2>
+            </div>
+            <button onclick="resetDataSampel()" class="btn-fintech btn-glass !min-h-[34px] text-xs font-bold px-3 py-1 self-start sm:self-auto cursor-pointer">
+              Muat Data Sampel
+            </button>
+          </div>
+
+          <!-- Filter Pill & Pencarian -->
+          <div class="space-y-3">
+            <div class="grid grid-cols-3 sm:flex sm:flex-wrap gap-2">
+              <button id="tabSemua" onclick="setFilterJenis('Semua')" class="btn-fintech btn-gold !min-h-[38px] px-3.5 py-1.5 text-xs flex items-center justify-center gap-1.5 cursor-pointer">
+                <span>Semua</span>
+                <span id="badgeSemua" class="font-mono-num text-[11px] px-1.5 py-0.2 rounded bg-black/20">0</span>
+              </button>
+              <button id="tabDebit" onclick="setFilterJenis('Debit')" class="btn-fintech btn-glass !min-h-[38px] px-3.5 py-1.5 text-xs font-bold flex items-center justify-center gap-1.5 cursor-pointer">
+                <span>Debit</span>
+                <span id="badgeDebit" class="font-mono-num text-[11px] px-1.5 py-0.2 rounded bg-emerald-500/20 text-emerald-300">0</span>
+              </button>
+              <button id="tabKredit" onclick="setFilterJenis('Kredit')" class="btn-fintech btn-glass !min-h-[38px] px-3.5 py-1.5 text-xs font-bold flex items-center justify-center gap-1.5 cursor-pointer">
+                <span>Kredit</span>
+                <span id="badgeKredit" class="font-mono-num text-[11px] px-1.5 py-0.2 rounded bg-rose-500/20 text-rose-300">0</span>
+              </button>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-12 gap-2.5">
+              <div class="sm:col-span-7 relative">
+                <input type="text" id="inputCari" oninput="renderLedger()" placeholder="Cari nomor bukti, akun COA, uraian, atau petugas..." class="input-fintech w-full pl-9 pr-8 py-2">
+                <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 absolute left-3 top-3.5 text-slate-400 pointer-events-none" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.4">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+                </svg>
+                <button id="btnClearCari" onclick="bersihkanPencarian()" class="hidden absolute right-2.5 top-2.5 w-6 h-6 rounded-full bg-slate-800 text-slate-300 hover:text-white text-xs items-center justify-center cursor-pointer">
+                  ✕
+                </button>
+              </div>
+
+              <div class="sm:col-span-5">
+                <select id="pilihUrutan" onchange="renderLedger()" class="input-fintech w-full px-3 py-2 text-xs font-bold text-slate-200 cursor-pointer">
+                  <option value="kronologis_asc">Urut: Kronologis (Awal → Akhir)</option>
+                  <option value="kronologis_desc">Urut: Terbaru → Terlama</option>
+                  <option value="bukti_asc">Urut: Nomor Bukti (A → Z)</option>
+                  <option value="nominal_desc">Urut: Nominal Terbesar</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <!-- TAMPILAN MOBILE CARD VIEW (< 768px) -->
+          <div id="mobileLedgerCards" class="md:hidden space-y-3">
+            <!-- Kartu transaksi mobile dirender via JS -->
+          </div>
+
+          <!-- TAMPILAN DESKTOP LEDGER TABLE (>= 768px) -->
+          <div class="hidden md:block overflow-x-auto border border-slate-800 rounded-2xl">
+            <table class="w-full text-left border-collapse">
+              <thead>
+                <tr class="bg-slate-950/90 text-slate-400 text-[10px] font-mono-num uppercase tracking-wider border-b border-slate-800">
+                  <th class="py-3.5 px-3">Tanggal & Bukti</th>
+                  <th class="py-3.5 px-3">Akun (COA) & Uraian</th>
+                  <th class="py-3.5 px-3 text-right text-emerald-400">Debit (Rp)</th>
+                  <th class="py-3.5 px-3 text-right text-rose-400">Kredit (Rp)</th>
+                  <th class="py-3.5 px-3 text-right text-amber-400">Saldo (Rp)</th>
+                  <th class="py-3.5 px-3 w-16 text-center">Aksi</th>
+                </tr>
+              </thead>
+              <tbody id="tbodyLedger" class="text-xs divide-y divide-slate-800/70 bg-slate-900/40">
+                <!-- Baris jurnal akuntansi dirender via JS -->
+              </tbody>
+            </table>
+          </div>
+
+          <!-- Footer Buku Besar -->
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between text-[11px] text-slate-400 gap-1 pt-1">
+            <span id="infoJumlahTampil" class="font-mono-num font-bold text-slate-300">Menampilkan 0 entri jurnal</span>
+            <span>Perhitungan saldo berjalan (Running Balance) otomatis</span>
+          </div>
+        </section>
+
+      </div>
+    </div>
+  </main>
+
+  <!-- MODAL KONFIRMASI HAPUS (Pengganti confirm()) -->
+  <div id="modalHapus" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="fintech-panel max-w-sm w-full p-6 space-y-4 border border-rose-500/40">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl bg-rose-500/20 text-rose-400 border border-rose-500/40 flex items-center justify-center font-extrabold text-lg shrink-0">
+          !
+        </div>
+        <div>
+          <h3 class="font-display text-base font-bold text-white">Hapus Entri Jurnal?</h3>
+          <p class="text-[11px] text-slate-400">Saldo neraca akan disesuaikan otomatis</p>
+        </div>
+      </div>
+      <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
+        Transaksi dengan nomor bukti <strong id="hapusBuktiTeks" class="font-mono-num text-amber-400 bg-slate-950 px-2 py-0.5 rounded border border-slate-700"></strong> akan dihapus dari buku besar.
+      </p>
+      <div class="flex justify-end gap-2.5 pt-2">
+        <button onclick="tutupModalHapus()" class="btn-fintech btn-glass !min-h-[38px] text-xs font-bold px-4 py-2 cursor-pointer">
+          Batal
+        </button>
+        <button onclick="konfirmasiHapusData()" class="btn-fintech btn-kredit-active !min-h-[38px] text-xs px-4 py-2 cursor-pointer">
+          Ya, Hapus Entri
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const STORAGE_KEY = 'smart_ledger_akl_fintech_v1';
+
+    // Data sampel awal praktikum AKL yang realistis
+    const dataSampelAwal = [
+      {
+        id: 1,
+        nomorBukti: 'BKM-001/AKL/2026',
+        tanggalTransaksi: '2026-12-01',
+        jenisTransaksi: 'Debit',
+        akunKategori: '301 - Modal Praktik Jurusan',
+        nominal: 3000000,
+        keterangan: 'Setoran modal awal operasional Mini Bank & Koperasi Siswa AKL',
+        petugas: 'Alya Rahmawati (XI AKL 1)'
+      },
+      {
+        id: 2,
+        nomorBukti: 'BKK-001/AKL/2026',
+        tanggalTransaksi: '2026-12-02',
+        jenisTransaksi: 'Kredit',
+        akunKategori: '105 - Perlengkapan Kantor',
+        nominal: 550000,
+        keterangan: 'Pembelian buku kuitansi, kalkulator meja, stempel & kertas faktur',
+        petugas: 'Dimas Saputra (XI AKL 1)'
+      },
+      {
+        id: 3,
+        nomorBukti: 'BKM-002/AKL/2026',
+        tanggalTransaksi: '2026-12-03',
+        jenisTransaksi: 'Debit',
+        akunKategori: '401 - Pendapatan Jasa / Penjualan',
+        nominal: 1150000,
+        keterangan: 'Penerimaan jasa administrasi & penjualan unit produksi jurusan AKL',
+        petugas: 'Alya Rahmawati (XI AKL 1)'
+      },
+      {
+        id: 4,
+        nomorBukti: 'BKK-002/AKL/2026',
+        tanggalTransaksi: '2026-12-03',
+        jenisTransaksi: 'Kredit',
+        akunKategori: '502 - Beban Operasional',
+        nominal: 225000,
+        keterangan: 'Pembayaran biaya materai dokumen & cetak laporan audit kas',
+        petugas: 'Salsa Nabila (XI AKL 2)'
+      }
+    ];
+
+    let daftarTransaksi = [];
+    let filterJenisAktif = 'Semua';
+    let idAkanDihapus = null;
+    let saldoSebelumnya = 0;
+
+    // =========================================================================
+    // EFEK GELOMBANG KLIK (RIPPLE) OTOMATIS UNTUK SETIAP TOMBOL (.btn-fintech)
+    // =========================================================================
+    document.addEventListener('pointerdown', function(e) {
+      const btn = e.target.closest('.btn-fintech');
+      if (!btn) return;
+
+      const rect = btn.getBoundingClientRect();
+      const size = Math.max(rect.width, rect.height);
+      const x = e.clientX - rect.left - size / 2;
+      const y = e.clientY - rect.top - size / 2;
+
+      const ripple = document.createElement('span');
+      ripple.className = 'ripple-wave';
+      ripple.style.width = ripple.style.height = `${size}px`;
+      ripple.style.left = `${x}px`;
+      ripple.style.top = `${y}px`;
+
+      btn.appendChild(ripple);
+      setTimeout(() => ripple.remove(), 600);
+    });
+
+    // =========================================================================
+    // INISIALISASI APLIKASI
+    // =========================================================================
+    window.onload = function() {
+      muatDariStorage();
+      setTanggalHariIni();
+      isiBuktiOtomatis(true);
+      renderLedger();
+    };
+
+    function setTanggalHariIni() {
+      const today = new Date().toISOString().split('T')[0];
+      document.getElementById('tanggalTransaksi').value = today;
+    }
+
+    function muatDariStorage() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          daftarTransaksi = JSON.parse(raw);
+        } else {
+          daftarTransaksi = [...dataSampelAwal];
+          simpanKeStorage();
+        }
+      } catch (e) {
+        daftarTransaksi = [...dataSampelAwal];
+      }
+    }
+
+    function simpanKeStorage() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(daftarTransaksi));
+      } catch (e) {
+        console.error(e);
+      }
+    }
+
+    // =========================================================================
+    // NAVIGASI TAB MOBILE (INPUT VS BUKU BESAR)
+    // =========================================================================
+    function switchMobileView(view) {
+      const leftPanel = document.getElementById('leftColumnPanel');
+      const rightPanel = document.getElementById('rightColumnPanel');
+      const btnInput = document.getElementById('mobileNavInput');
+      const btnLedger = document.getElementById('mobileNavLedger');
+
+      if (window.innerWidth >= 1024) {
+        leftPanel.classList.remove('hidden');
+        rightPanel.classList.remove('hidden');
+        return;
+      }
+
+      if (view === 'input') {
+        leftPanel.classList.remove('hidden');
+        rightPanel.classList.add('hidden');
+        btnInput.className = 'btn-fintech btn-gold !min-h-[38px] flex-1 text-xs font-extrabold flex items-center justify-center gap-1.5 cursor-pointer';
+        btnLedger.className = 'btn-fintech btn-glass !min-h-[38px] flex-1 text-xs font-bold flex items-center justify-center gap-1.5 cursor-pointer';
+      } else {
+        leftPanel.classList.add('hidden');
+        rightPanel.classList.remove('hidden');
+        btnLedger.className = 'btn-fintech btn-gold !min-h-[38px] flex-1 text-xs font-extrabold flex items-center justify-center gap-1.5 cursor-pointer';
+        btnInput.className = 'btn-fintech btn-glass !min-h-[38px] flex-1 text-xs font-bold flex items-center justify-center gap-1.5 cursor-pointer';
+      }
+    }
+
+    window.addEventListener('resize', () => {
+      if (window.innerWidth >= 1024) {
+        document.getElementById('leftColumnPanel').classList.remove('hidden');
+        document.getElementById('rightColumnPanel').classList.remove('hidden');
+      }
+    });
+
+    // =========================================================================
+    // KONTROL FORM INPUT & KEYPAD NOMINAL CEPAT
+    // =========================================================================
+    function pilihJenisTransaksi(jenis) {
+      document.getElementById('jenisTransaksi').value = jenis;
+      const btnDebit = document.getElementById('btnPilihDebit');
+      const btnKredit = document.getElementById('btnPilihKredit');
+
+      if (jenis === 'Debit') {
+        btnDebit.className = 'btn-fintech btn-debit-active text-xs sm:text-sm py-2.5 px-3 flex items-center justify-center gap-2 cursor-pointer';
+        btnKredit.className = 'btn-fintech btn-glass text-xs sm:text-sm py-2.5 px-3 flex items-center justify-center gap-2 cursor-pointer';
+      } else {
+        btnKredit.className = 'btn-fintech btn-kredit-active text-xs sm:text-sm py-2.5 px-3 flex items-center justify-center gap-2 cursor-pointer';
+        btnDebit.className = 'btn-fintech btn-glass text-xs sm:text-sm py-2.5 px-3 flex items-center justify-center gap-2 cursor-pointer';
+      }
+      isiBuktiOtomatis(true);
+    }
+
+    function isiBuktiOtomatis(silent = false) {
+      const jenis = document.getElementById('jenisTransaksi').value;
+      const kode = jenis === 'Debit' ? 'BKM' : 'BKK';
+      const tahun = new Date().getFullYear();
+      const jumlahJenis = daftarTransaksi.filter(t => t.jenisTransaksi === jenis).length;
+      const urut = String(jumlahJenis + 1).padStart(3, '0');
+      const nomor = `${kode}-${urut}/AKL/${tahun}`;
+
+      document.getElementById('nomorBukti').value = nomor;
+      if (!silent) {
+        tampilkanToast(`Nomor bukti otomatis: ${nomor}`);
+      }
+    }
+
+    function formatRupiah(angka) {
+      const num = Number(angka) || 0;
+      const prefix = num < 0 ? '-Rp ' : 'Rp ';
+      return prefix + Math.abs(num).toLocaleString('id-ID');
+    }
+
+    function formatAngka(angka) {
+      return (Number(angka) || 0).toLocaleString('id-ID');
+    }
+
+    function formatInputRupiah(el) {
+      const raw = el.value.replace(/[^0-9]/g, '');
+      el.value = raw === '' ? '' : Number(raw).toLocaleString('id-ID');
+    }
+
+    function parseNominalInput(str) {
+      return parseInt(String(str).replace(/[^0-9]/g, ''), 10) || 0;
+    }
+
+    function tambahNominalCepat(tambahan) {
+      const input = document.getElementById('nominalInput');
+      const saatIni = parseNominalInput(input.value);
+      const baru = saatIni + tambahan;
+      input.value = baru.toLocaleString('id-ID');
+    }
+
+    function resetNominal() {
+      document.getElementById('nominalInput').value = '';
+      document.getElementById('nominalInput').focus();
+    }
+
+    // =========================================================================
+    // SIMPAN TRANSAKSI BARU
+    // =========================================================================
+    function simpanTransaksi(event) {
+      event.preventDefault();
+
+      const jenisTransaksi = document.getElementById('jenisTransaksi').value;
+      const nomorBukti = document.getElementById('nomorBukti').value.trim();
+      const tanggalTransaksi = document.getElementById('tanggalTransaksi').value;
+      const akunKategori = document.getElementById('akunKategori').value;
+      const nominal = parseNominalInput(document.getElementById('nominalInput').value);
+      const keterangan = document.getElementById('keterangan').value.trim();
+      const petugas = document.getElementById('petugas').value.trim();
+
+      if (!nomorBukti || !tanggalTransaksi || !keterangan || !petugas) {
+        tampilkanToast('Lengkapi semua kolom transaksi terlebih dahulu!');
+        return;
+      }
+
+      if (nominal <= 0) {
+        tampilkanToast('Nominal transaksi harus lebih dari Rp 0!');
+        document.getElementById('nominalInput').focus();
+        return;
+      }
+
+      const entriBaru = {
+        id: Date.now(),
+        nomorBukti,
+        tanggalTransaksi,
+        jenisTransaksi,
+        akunKategori,
+        nominal,
+        keterangan,
+        petugas
+      };
+
+      daftarTransaksi.push(entriBaru);
+      simpanKeStorage();
+
+      // Reset input nominal & keterangan, lalu siapkan nomor bukti berikutnya
+      document.getElementById('nominalInput').value = '';
+      document.getElementById('keterangan').value = '';
+      isiBuktiOtomatis(true);
+
+      // Efek denyut pada kartu neraca utama
+      const cardEl = document.getElementById('corporateBalanceCard');
+      cardEl.classList.remove('card-pulse-feedback');
+      void cardEl.offsetWidth;
+      cardEl.classList.add('card-pulse-feedback');
+
+      renderLedger();
+      tampilkanToast(`Entri ${nomorBukti} (${formatRupiah(nominal)}) berhasil diposting!`);
+
+      // Jika di layar HP, otomatis arahkan ke tampilan Buku Besar & Grafik agar terlihat hasilnya
+      if (window.innerWidth < 1024) {
+        switchMobileView('ledger');
+      }
+    }
+
+    // =========================================================================
+    // ANIMASI ANGKA SALDO BERGERAK (COUNTER ANIMATION)
+    // =========================================================================
+    function animasikanAngkaSaldo(targetSaldo) {
+      const el = document.getElementById('statSaldoUtama');
+      const start = saldoSebelumnya;
+      const end = targetSaldo;
+      const duration = 450;
+      const startTime = performance.now();
+
+      function updateFrame(now) {
+        const elapsed = now - startTime;
+        const progress = Math.min(elapsed / duration, 1);
+        const easeOut = 1 - Math.pow(1 - progress, 3);
+        const currentVal = Math.round(start + (end - start) * easeOut);
+
+        el.innerText = formatRupiah(currentVal);
+        el.className = `font-mono-num text-2xl sm:text-4xl md:text-[42px] font-extrabold tracking-tight mt-1 leading-none ${currentVal < 0 ? 'text-rose-400' : 'text-white'}`;
+
+        if (progress < 1) {
+          requestAnimationFrame(updateFrame);
+        } else {
+          saldoSebelumnya = end;
+        }
+      }
+
+      requestAnimationFrame(updateFrame);
+    }
+
+    // =========================================================================
+    // FILTER & RENDER BUKU BESAR + GRAFIK DONUT REAL-TIME
+    // =========================================================================
+    function setFilterJenis(jenis) {
+      filterJenisAktif = jenis;
+
+      const mapTabs = {
+        'Semua': document.getElementById('tabSemua'),
+        'Debit': document.getElementById('tabDebit'),
+        'Kredit': document.getElementById('tabKredit')
+      };
+
+      Object.keys(mapTabs).forEach(key => {
+        const el = mapTabs[key];
+        if (key === jenis) {
+          if (key === 'Debit') {
+            el.className = 'btn-fintech btn-debit-active !min-h-[38px] px-3.5 py-1.5 text-xs flex items-center justify-center gap-1.5 cursor-pointer';
+          } else if (key === 'Kredit') {
+            el.className = 'btn-fintech btn-kredit-active !min-h-[38px] px-3.5 py-1.5 text-xs flex items-center justify-center gap-1.5 cursor-pointer';
+          } else {
+            el.className = 'btn-fintech btn-gold !min-h-[38px] px-3.5 py-1.5 text-xs flex items-center justify-center gap-1.5 cursor-pointer';
+          }
+        } else {
+          el.className = 'btn-fintech btn-glass !min-h-[38px] px-3.5 py-1.5 text-xs font-bold flex items-center justify-center gap-1.5 cursor-pointer';
+        }
+      });
+
+      renderLedger();
+    }
+
+    function bersihkanPencarian() {
+      document.getElementById('inputCari').value = '';
+      renderLedger();
+    }
+
+    function formatTanggalIndo(tgl) {
+      if (!tgl) return '-';
+      const p = tgl.split('-');
+      return p.length === 3 ? `${p[2]}/${p[1]}/${p[0]}` : tgl;
+    }
+
+    function renderLedger() {
+      // 1. Urutkan kronologis untuk menghitung Saldo Berjalan (Running Balance)
+      const kronologis = [...daftarTransaksi].sort((a, b) => {
+        const c = a.tanggalTransaksi.localeCompare(b.tanggalTransaksi);
+        return c !== 0 ? c : a.id - b.id;
+      });
+
+      let runningBalance = 0;
+      let totalDebit = 0;
+      let totalKredit = 0;
+      let countDebit = 0;
+      let countKredit = 0;
+
+      const denganSaldo = kronologis.map(item => {
+        if (item.jenisTransaksi === 'Debit') {
+          runningBalance += item.nominal;
+          totalDebit += item.nominal;
+          countDebit++;
+        } else {
+          runningBalance -= item.nominal;
+          totalKredit += item.nominal;
+          countKredit++;
+        }
+        return { ...item, saldoSetelah: runningBalance };
+      });
+
+      const saldoAkhir = totalDebit - totalKredit;
+
+      // 2. Perbarui Corporate Card & Statistik
+      animasikanAngkaSaldo(saldoAkhir);
+      document.getElementById('statTotalDebit').innerText = formatRupiah(totalDebit);
+      document.getElementById('statTotalKredit').innerText = formatRupiah(totalKredit);
+      document.getElementById('statTotalJurnal').innerText = `${daftarTransaksi.length} Entri`;
+      document.getElementById('mobileBadgeCount').innerText = daftarTransaksi.length;
+
+      document.getElementById('badgeSemua').innerText = daftarTransaksi.length;
+      document.getElementById('badgeDebit').innerText = countDebit;
+      document.getElementById('badgeKredit').innerText = countKredit;
+
+      // Status Kesehatan Kas
+      const badgeKesehatan = document.getElementById('statusKesehatanBadge');
+      const auditLabel = document.getElementById('auditStatusLabel');
+      if (saldoAkhir > 0) {
+        badgeKesehatan.innerText = '● KAS SURPLUS';
+        badgeKesehatan.className = 'font-mono-num text-xs font-extrabold px-3 py-1 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-400/40';
+        auditLabel.innerText = 'SURPLUS TERVERIFIKASI';
+        auditLabel.className = 'font-mono-num font-bold text-emerald-400';
+      } else if (saldoAkhir < 0) {
+        badgeKesehatan.innerText = '▲ KAS DEFISIT';
+        badgeKesehatan.className = 'font-mono-num text-xs font-extrabold px-3 py-1 rounded-full bg-rose-500/20 text-rose-300 border border-rose-400/40';
+        auditLabel.innerText = 'PERINGATAN DEFISIT';
+        auditLabel.className = 'font-mono-num font-bold text-rose-400';
+      } else {
+        badgeKesehatan.innerText = '■ KAS SEIMBANG (NOL)';
+        badgeKesehatan.className = 'font-mono-num text-xs font-extrabold px-3 py-1 rounded-full bg-amber-500/20 text-amber-300 border border-amber-400/40';
+        auditLabel.innerText = 'BALANCE SEIMBANG';
+        auditLabel.className = 'font-mono-num font-bold text-amber-400';
+      }
+
+      // 3. Perbarui Grafik Donut & Bar Rasio Real-Time
+      const totalArus = totalDebit + totalKredit;
+      const pctDebit = totalArus > 0 ? Math.round((totalDebit / totalArus) * 100) : 0;
+      const pctKredit = totalArus > 0 ? 100 - pctDebit : 0;
+
+      document.getElementById('rasioBadge').innerText = `${pctDebit}% : ${pctKredit}%`;
+      document.getElementById('chartDebitPct').innerText = `${pctDebit}%`;
+      document.getElementById('chartKreditPct').innerText = `${pctKredit}%`;
+      document.getElementById('barDebitFill').style.width = `${pctDebit}%`;
+      document.getElementById('barKreditFill').style.width = `${pctKredit}%`;
+
+      // Efisiensi kas (persentase sisa kas dibanding total pemasukan)
+      const efisiensi = totalDebit > 0 ? Math.max(0, Math.round((saldoAkhir / totalDebit) * 100)) : 0;
+      document.getElementById('persenSurplusText').innerText = `${efisiensi}%`;
+
+      // Keliling lingkaran r=46 -> 2 * pi * 46 = 289.02
+      const keliling = 289;
+      const panjangDebit = (pctDebit / 100) * keliling;
+      document.getElementById('donutDebit').setAttribute('stroke-dasharray', `${panjangDebit} ${keliling}`);
+      document.getElementById('donutKredit').setAttribute('stroke-dasharray', `${totalArus > 0 ? keliling : 0} ${keliling}`);
+
+      // 4. Filter & Sortir Tabel / Kartu
+      const kataCari = document.getElementById('inputCari').value.toLowerCase().trim();
+      const btnClear = document.getElementById('btnClearCari');
+      if (kataCari.length > 0) {
+        btnClear.classList.remove('hidden');
+        btnClear.classList.add('flex');
+      } else {
+        btnClear.classList.add('hidden');
+        btnClear.classList.remove('flex');
+      }
+
+      let hasil = denganSaldo.filter(item => {
+        const cocokJenis = filterJenisAktif === 'Semua' || item.jenisTransaksi === filterJenisAktif;
+        const teks = `${item.nomorBukti} ${item.akunKategori} ${item.keterangan} ${item.petugas}`.toLowerCase();
+        return cocokJenis && teks.includes(kataCari);
+      });
+
+      const modeUrut = document.getElementById('pilihUrutan').value;
+      if (modeUrut === 'kronologis_desc') {
+        hasil.reverse();
+      } else if (modeUrut === 'bukti_asc') {
+        hasil.sort((a, b) => a.nomorBukti.localeCompare(b.nomorBukti, undefined, { numeric: true, sensitivity: 'base' }));
+      } else if (modeUrut === 'nominal_desc') {
+        hasil.sort((a, b) => b.nominal - a.nominal);
+      }
+
+      // 5. Render Desktop Table & Mobile Cards
+      const tbody = document.getElementById('tbodyLedger');
+      const mobileCards = document.getElementById('mobileLedgerCards');
+      tbody.innerHTML = '';
+      mobileCards.innerHTML = '';
+
+      if (hasil.length === 0) {
+        tbody.innerHTML = `
+          <tr>
+            <td colspan="6" class="py-12 px-4 text-center text-slate-500 font-medium">
+              Tidak ada entri jurnal akuntansi yang sesuai filter.
+            </td>
+          </tr>
+        `;
+        mobileCards.innerHTML = `
+          <div class="border border-dashed border-slate-700 rounded-2xl p-8 text-center text-xs text-slate-400">
+            Tidak ada entri jurnal akuntansi yang sesuai filter.
+          </div>
+        `;
+      } else {
+        hasil.forEach(item => {
+          const isDebit = item.jenisTransaksi === 'Debit';
+
+          // Baris Desktop Table
+          const tr = document.createElement('tr');
+          tr.className = 'hover:bg-slate-800/50 transition-colors animate-entry';
+          tr.innerHTML = `
+            <td class="py-3.5 px-3 whitespace-nowrap align-top">
+              <span class="font-mono-num font-bold text-white block">${escapeHtml(item.nomorBukti)}</span>
+              <span class="font-mono-num text-[11px] text-slate-400 block mt-0.5">${formatTanggalIndo(item.tanggalTransaksi)}</span>
+              <span class="inline-block font-mono-num text-[10px] font-bold px-2 py-0.5 rounded mt-1 ${isDebit ? 'bg-emerald-500/15 text-emerald-300 border border-emerald-500/30' : 'bg-rose-500/15 text-rose-300 border border-rose-500/30'}">
+                ${isDebit ? '↓ DEBIT' : '↑ KREDIT'}
+              </span>
+            </td>
+            <td class="py-3.5 px-3 align-top">
+              <span class="inline-block font-mono-num text-[11px] font-bold text-amber-300 bg-amber-500/10 border border-amber-500/25 px-2 py-0.5 rounded mb-1">
+                ${escapeHtml(item.akunKategori)}
+              </span>
+              <p class="text-slate-200 font-medium leading-relaxed">${escapeHtml(item.keterangan)}</p>
+              <p class="text-[11px] text-slate-500 mt-0.5">Oleh: ${escapeHtml(item.petugas)}</p>
+            </td>
+            <td class="py-3.5 px-3 text-right font-mono-num font-bold whitespace-nowrap align-top ${isDebit ? 'text-emerald-400' : 'text-slate-600'}">
+              ${isDebit ? formatAngka(item.nominal) : '—'}
+            </td>
+            <td class="py-3.5 px-3 text-right font-mono-num font-bold whitespace-nowrap align-top ${!isDebit ? 'text-rose-400' : 'text-slate-600'}">
+              ${!isDebit ? formatAngka(item.nominal) : '—'}
+            </td>
+            <td class="py-3.5 px-3 text-right font-mono-num font-extrabold whitespace-nowrap align-top bg-slate-950/40 ${item.saldoSetelah < 0 ? 'text-rose-400' : 'text-amber-300'}">
+              ${formatAngka(item.saldoSetelah)}
+            </td>
+            <td class="py-3.5 px-3 text-center align-top">
+              <button onclick="bukaModalHapus(${item.id}, '${escapeHtml(item.nomorBukti)}')" class="btn-fintech btn-danger-dark !min-h-[32px] text-[11px] font-bold px-2.5 py-1 rounded-lg cursor-pointer">
+                Hapus
+              </button>
+            </td>
+          `;
+          tbody.appendChild(tr);
+
+          // Kartu Mobile View
+          const card = document.createElement('div');
+          card.className = `bg-slate-900/80 border border-slate-800 border-l-4 ${isDebit ? 'border-l-emerald-500' : 'border-l-rose-500'} rounded-2xl p-4 space-y-2.5 animate-entry`;
+          card.innerHTML = `
+            <div class="flex items-center justify-between gap-2 border-b border-slate-800 pb-2">
+              <div class="flex items-center gap-2 flex-wrap">
+                <span class="font-mono-num text-[10px] font-extrabold px-2 py-0.5 rounded ${isDebit ? 'bg-emerald-500/20 text-emerald-300' : 'bg-rose-500/20 text-rose-300'}">
+                  ${isDebit ? '↓ DEBIT' : '↑ KREDIT'}
+                </span>
+                <span class="font-mono-num text-xs font-bold text-white">${escapeHtml(item.nomorBukti)}</span>
+              </div>
+              <span class="font-mono-num text-[11px] text-slate-400">${formatTanggalIndo(item.tanggalTransaksi)}</span>
+            </div>
+
+            <div class="flex items-baseline justify-between gap-2">
+              <div>
+                <p class="text-[10px] uppercase tracking-wider text-slate-400 font-bold">Nominal</p>
+                <p class="font-mono-num font-extrabold text-base ${isDebit ? 'text-emerald-400' : 'text-rose-400'}">
+                  ${isDebit ? '+' : '-'} ${formatRupiah(item.nominal)}
+                </p>
+              </div>
+              <div class="text-right">
+                <p class="text-[10px] uppercase tracking-wider text-slate-400 font-bold">Saldo Berjalan</p>
+                <p class="font-mono-num font-bold text-xs text-amber-300">${formatRupiah(item.saldoSetelah)}</p>
+              </div>
+            </div>
+
+            <div>
+              <span class="inline-block font-mono-num text-[10px] font-bold text-amber-300 bg-amber-500/10 border border-amber-500/25 px-2 py-0.5 rounded">
+                ${escapeHtml(item.akunKategori)}
+              </span>
+              <p class="text-xs text-slate-200 mt-1.5 leading-relaxed">${escapeHtml(item.keterangan)}</p>
+            </div>
+
+            <div class="pt-2 border-t border-slate-800/80 flex items-center justify-between gap-2">
+              <span class="text-[11px] text-slate-400 truncate">Petugas: <strong class="text-slate-200">${escapeHtml(item.petugas)}</strong></span>
+              <button onclick="bukaModalHapus(${item.id}, '${escapeHtml(item.nomorBukti)}')" class="btn-fintech btn-danger-dark !min-h-[32px] text-[11px] font-bold px-3 py-1 rounded-lg cursor-pointer shrink-0">
+                Hapus
+              </button>
+            </div>
+          `;
+          mobileCards.appendChild(card);
+        });
+      }
+
+      document.getElementById('infoJumlahTampil').innerText = `Menampilkan ${hasil.length} dari ${daftarTransaksi.length} entri jurnal`;
+    }
+
+    function escapeHtml(text) {
+      const map = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#039;' };
+      return String(text).replace(/[&<>"']/g, m => map[m]);
+    }
+
+    // =========================================================================
+    // EKSPOR CSV, PRINT & HAPUS DATA
+    // =========================================================================
+    function eksporCSV() {
+      if (daftarTransaksi.length === 0) {
+        tampilkanToast('Belum ada data jurnal untuk diekspor.');
+        return;
+      }
+
+      const kronologis = [...daftarTransaksi].sort((a, b) => {
+        const c = a.tanggalTransaksi.localeCompare(b.tanggalTransaksi);
+        return c !== 0 ? c : a.id - b.id;
+      });
+
+      let saldo = 0;
+      const header = ['Tanggal', 'No Bukti', 'Posisi', 'Kode Akun COA', 'Uraian Transaksi', 'Debit (Rp)', 'Kredit (Rp)', 'Saldo (Rp)', 'Petugas'];
+      const rows = kronologis.map(item => {
+        const d = item.jenisTransaksi === 'Debit' ? item.nominal : 0;
+        const k = item.jenisTransaksi === 'Kredit' ? item.nominal : 0;
+        saldo += (d - k);
+        return [
+          `"${item.tanggalTransaksi}"`,
+          `"${item.nomorBukti.replace(/"/g, '""')}"`,
+          `"${item.jenisTransaksi}"`,
+          `"${item.akunKategori.replace(/"/g, '""')}"`,
+          `"${item.keterangan.replace(/"/g, '""')}"`,
+          d,
+          k,
+          saldo,
+          `"${item.petugas.replace(/"/g, '""')}"`
+        ];
+      });
+
+      const csvContent = 'data:text/csv;charset=utf-8,' + [header.join(','), ...rows.map(r => r.join(','))].join('\n');
+      const link = document.createElement('a');
+      link.setAttribute('href', encodeURI(csvContent));
+      link.setAttribute('download', 'Smart_Ledger_AKL.csv');
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+      tampilkanToast('Laporan CSV Smart Ledger AKL berhasil diunduh!');
+    }
+
+    function cetakLaporan() {
+      window.print();
+    }
+
+    function bukaModalHapus(id, nomorBukti) {
+      idAkanDihapus = id;
+      document.getElementById('hapusBuktiTeks').innerText = nomorBukti;
+      document.getElementById('modalHapus').classList.remove('hidden');
+    }
+
+    function tutupModalHapus() {
+      idAkanDihapus = null;
+      document.getElementById('modalHapus').classList.add('hidden');
+    }
+
+    function konfirmasiHapusData() {
+      if (idAkanDihapus !== null) {
+        daftarTransaksi = daftarTransaksi.filter(item => item.id !== idAkanDihapus);
+        simpanKeStorage();
+        isiBuktiOtomatis(true);
+        renderLedger();
+        tampilkanToast('Entri jurnal dihapus & neraca diperbarui.');
+      }
+      tutupModalHapus();
+    }
+
+    function resetDataSampel() {
+      daftarTransaksi = [...dataSampelAwal];
+      simpanKeStorage();
+      isiBuktiOtomatis(true);
+      renderLedger();
+      tampilkanToast('Data sampel praktikum AKL berhasil dimuat.');
+    }
+
+    let toastTimer;
+    function tampilkanToast(pesan) {
+      const box = document.getElementById('toastBox');
+      document.getElementById('toastText').innerText = pesan;
+      box.classList.remove('opacity-0', 'translate-y-4');
+      box.classList.add('opacity-100', 'translate-y-0');
+
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        box.classList.remove('opacity-100', 'translate-y-0');
+        box.classList.add('opacity-0', 'translate-y-4');
+      }, 3000);
+    }
+  </script>
+</body>
+</html>
